@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  creationTimestamp: null
+  labels:
+    app: budget-tool-deploy
+  name: budget-tool-deploy
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: budget-tool-deploy
+  strategy: {}
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: budget-tool-deploy
+    spec:
+      containers:
+      - image: kimjaehyeong6477/jhk_docker_hub_repo:fbb14dcf70857f48e98432127cf6d4aa5cda36a7
+        name: jhk-docker-hub-repo-2rhpb
+        envFrom:
+        - secretRef:
+            name: budget-tool-secret
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+status: {}
